@@ -54,6 +54,8 @@ enum ProcessInspector {
         let size = Int32(MemoryLayout<proc_vnodepathinfo>.size)
         guard proc_pidinfo(pid, PROC_PIDVNODEPATHINFO, 0, &info, size) == size else { return nil }
         let path = withUnsafeBytes(of: info.pvi_cdir.vip_path) { bytes in
+            // Bytes do kernel podem não ser UTF-8 válido: a decodificação tolerante é de propósito.
+            // swiftlint:disable:next optional_data_string_conversion
             String(decoding: bytes.prefix { $0 != 0 }, as: UTF8.self)
         }
         return path.isEmpty ? nil : path
@@ -76,6 +78,8 @@ enum ProcessInspector {
         var arguments: [String] = []
         while arguments.count < argc, index < bytes.endIndex {
             let end = bytes[index...].firstIndex(of: 0) ?? bytes.endIndex
+            // Argumentos do processo podem não ser UTF-8 válido: a decodificação tolerante é de propósito.
+            // swiftlint:disable:next optional_data_string_conversion
             arguments.append(String(decoding: bytes[index..<end], as: UTF8.self))
             index = end + 1
         }

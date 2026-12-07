@@ -23,9 +23,10 @@ O ícone (`TermoBar/AppIcon.icon`) é um documento do Icon Composer e só é com
 ```sh
 xcodebuild test -project TermoBar.xcodeproj -scheme TermoBar -destination 'platform=macOS,arch=arm64'
 swift format lint --strict --recursive TermoBar TermoBarTests TermoBarWidget
+swiftlint lint
 ```
 
-Os testes (Swift Testing) cobrem a lógica pura — agregação, ranking, alertas, histórico SQLite, CSV, preferências, o rateio da GPU, o filtro dos sensores, a decodificação do SMC, o resumo do widget e os textos das telas (`Presentation/`) — e não dependem de sensores. O alvo de testes compila esses arquivos junto com os testes (veja `TermoBarTests` no `project.yml`); o que lê o hardware, o AppKit e o SwiftUI fica de fora, por isso a regra de cada tela e de cada leitor mora num tipo puro que eles só chamam. O CI (`.github/workflows/ci.yml`) roda a formatação e os testes em cada pull request.
+Os testes (Swift Testing) cobrem a lógica pura — agregação, ranking, alertas, histórico SQLite, CSV, preferências, o rateio da GPU, o filtro dos sensores, a decodificação do SMC, o resumo do widget e os textos das telas (`Presentation/`) — e não dependem de sensores. O alvo de testes compila esses arquivos junto com os testes (veja `TermoBarTests` no `project.yml`); o que lê o hardware, o AppKit e o SwiftUI fica de fora, por isso a regra de cada tela e de cada leitor mora num tipo puro que eles só chamam. O CI (`.github/workflows/ci.yml`) roda a formatação, o SwiftLint (`.swiftlint.yml`, alinhado ao swift-format) e os testes em cada pull request; o CodeQL (`codeql.yml`) analisa o Swift.
 
 ## Distribuir (assinado e notarizado)
 

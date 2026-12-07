@@ -337,6 +337,9 @@ final class Monitor {
         }
     }
 
+}
+
+extension Monitor {
     #if DEBUG
         /// TERMOBAR_LOG=1 manda cada registro para o log unificado (categoria `sampling`).
         private func logIfRequested(_ sample: Sample) {
