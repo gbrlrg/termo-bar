@@ -30,6 +30,22 @@ O código é dividido em camadas; as de cima dependem das de baixo, nunca o cont
 | `Services/Monitor.swift` | Coleta a cada segundo e mantém o estado da interface; fechar registros e virar o minuto ficam em `Domain/SampleAccumulator.swift` |
 | `Persistence/HistoryStore.swift` | Leitura e escrita do histórico |
 
+## Diagrama
+
+```
+            UI/ (SwiftUI)  ◀── Presentation/ (textos e valores)
+                 ▲                        ▲
+                 │ Environment            │
+   App/ ──▶ Services/ (Monitor, alertas, widget, Sparkle) ──▶ Persistence/ (SQLite, CSV)
+                 │                        │
+                 ▼                        ▼
+            Hardware/ (IOKit, SMC, IOReport, proc_*) ──▶ Domain/ (regras puras)
+
+   TermoBarWidget/ ◀── App Group ◀── Shared/WidgetSnapshot
+```
+
+As setas apontam para quem é usado; `Domain/` não depende de ninguém.
+
 ## Fluxo de uma leitura
 
 1. `Services/Monitor.swift` acorda a cada segundo e pede as leituras a `Hardware/` (temperatura, ventoinhas, energia de CPU e GPU por processo, bateria, pressão térmica).
