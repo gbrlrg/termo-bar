@@ -1,0 +1,12 @@
+# Regras padrão do gitleaks e uma exceção revisada: a SUPublicEDKey do Sparkle (project.yml) é a
+# chave PÚBLICA EdDSA que o app usa para conferir as atualizações. Ela vai no Info.plist de todo
+# build por desenho; a chave privada fica fora do repositório.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chave pública do Sparkle"
+regexTarget = "line"
+regexes = [
+  '''^\s*SUPublicEDKey:\s*[A-Za-z0-9+/=]+\s*$''',
+]
