@@ -1,0 +1,28 @@
+# SwiftLint, ao lado do swift-format (.swift-format, que o CI roda com --strict). As opções abaixo
+# só alinham as duas ferramentas; nenhuma regra desligada.
+included:
+  - TermoBar
+  - TermoBarTests
+  - TermoBarWidget
+# O swift-format põe vírgula no último item de coleção com várias linhas.
+trailing_comma:
+  mandatory_comma: true
+line_length:
+  warning: 120
+  ignores_comments: true
+  ignores_urls: true
+  ignores_interpolated_strings: true
+  # Linhas que são só um texto localizado: quebrar mudaria a chave de tradução.
+  excluded_lines_patterns:
+    - '^\s*"[^"]*"\)?,?$'
+# Coordenadas e abreviações consagradas.
+identifier_name:
+  excluded: [id, x, y, x0, x1, os, db, at, b]
+large_tuple:
+  warning: 3
+  error: 4
+# O swift-format põe a chave em linha própria depois de condição ou assinatura em várias linhas.
+opening_brace:
+  ignore_multiline_statement_conditions: true
+  ignore_multiline_function_signatures: true
+  ignore_multiline_type_headers: true

@@ -7,4 +7,6 @@ enum Log {
     static let history = Logger(subsystem: subsystem, category: "history")
     static let notifications = Logger(subsystem: subsystem, category: "notifications")
     static let system = Logger(subsystem: subsystem, category: "system")
+    /// Cada registro do monitor, só em Debug e com `TERMOBAR_LOG=1`.
+    static let sampling = Logger(subsystem: subsystem, category: "sampling")
 }

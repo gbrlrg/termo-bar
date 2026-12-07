@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icone.png" width="128" alt="TermoBar icon">
+  <img src="docs/imagens/icone.png" width="128" alt="TermoBar icon">
 </p>
 
 <h1 align="center">TermoBar</h1>
@@ -25,13 +25,13 @@ TermoBar is a native menu bar app for Apple Silicon Macs. It shows the chip temp
 Unlike Activity Monitor's "Energy Impact", which is a relative score, TermoBar shows **real watts**, read from the kernel's energy counters, with CPU and GPU split apart and up to 90 days of history.
 
 <p align="center">
-  <img src="docs/barra.png" width="200" alt="Temperature in the menu bar">
+  <img src="docs/imagens/barra.png" width="200" alt="Temperature in the menu bar">
 </p>
 
 <p align="center">
-  <img src="docs/popover-claro.png" width="360" alt="Popover, light theme">
+  <img src="docs/imagens/popover-claro.png" width="360" alt="Popover, light theme">
   &nbsp;&nbsp;
-  <img src="docs/popover-escuro.png" width="360" alt="Popover, dark theme">
+  <img src="docs/imagens/popover-escuro.png" width="360" alt="Popover, dark theme">
 </p>
 
 > [!NOTE]
@@ -133,14 +133,14 @@ Measured on a MacBook with an Apple M5 running macOS 27:
 ## Settings
 
 <p align="center">
-  <img src="docs/ajustes-sensores.png" width="420" alt="Settings: live sensors">
+  <img src="docs/imagens/ajustes-sensores.png" width="420" alt="Settings: live sensors">
   &nbsp;
-  <img src="docs/ajustes-precisao.png" width="420" alt="Settings: how we measure">
+  <img src="docs/imagens/ajustes-precisao.png" width="420" alt="Settings: how we measure">
 </p>
 <p align="center">
-  <img src="docs/ajustes-alertas.png" width="420" alt="Settings: alerts">
+  <img src="docs/imagens/ajustes-alertas.png" width="420" alt="Settings: alerts">
   &nbsp;
-  <img src="docs/ajustes-barra.png" width="420" alt="Settings: menu bar">
+  <img src="docs/imagens/ajustes-barra.png" width="420" alt="Settings: menu bar">
 </p>
 
 Tab names below are the English ones; the Portuguese names are in parentheses.
@@ -238,6 +238,8 @@ open build/Build/Products/Release/TermoBar.app
 The pure logic (aggregation, ranking, alerts, GPU split, sensor filtering, SMC decoding, SQLite history, CSV, preferences and every on-screen text) lives in types without AppKit or SwiftUI and is covered by more than 200 unit tests (Swift Testing). CI runs `swift-format` and the tests on every pull request.
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (in Portuguese) for distribution, localization, architecture and debug tools.
+
+Architecture, integrations and libraries (in Portuguese): [docs/arquitetura.md](docs/arquitetura.md), [docs/integracoes.md](docs/integracoes.md) and [docs/bibliotecas.md](docs/bibliotecas.md).
 
 ## License
 

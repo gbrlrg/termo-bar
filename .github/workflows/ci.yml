@@ -29,6 +29,17 @@ jobs:
           persist-credentials: false
       - run: swift format lint --strict --recursive TermoBar TermoBarTests TermoBarWidget
 
+  swiftlint:
+    name: Lint (SwiftLint)
+    runs-on: ubuntu-latest
+    container: ghcr.io/realm/swiftlint:0.65.1@sha256:f47e083201e47a136cda5ae847595bfe00226c444ca226fa74fa5dc648a9b057
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Erro reprova; os 2 avisos que restam estão em testes (TermoBarTests), que só mudam com pedido.
+      - run: swiftlint lint --reporter github-actions-logging
+
   build-and-test:
     name: Build e testes (macOS)
     runs-on: macos-15

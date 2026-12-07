@@ -59,6 +59,8 @@ final class HistoryStore {
 
     func insert(_ sample: Sample, resolution: Resolution) throws {
         let timestamp = sample.date.timeIntervalSince1970
+        // O JSONEncoder sempre produz UTF-8: a conversão não perde nada.
+        // swiftlint:disable:next optional_data_string_conversion
         let apps = String(decoding: try JSONEncoder().encode(sample.openApps), as: UTF8.self)
         try db.transaction {
             try db.run(

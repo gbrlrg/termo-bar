@@ -41,11 +41,11 @@ enum BadgeDetails {
     }
 
     static func fan(rpm: Double, samples: [Sample]) -> BadgeDetailContent {
-        var rows = [
+        var rows: [BadgeDetailRow] = []
+        rows.append(
             BadgeDetailRow(
                 title: String(localized: "Rotação agora"),
-                value: rpm >= Fan.spinningThreshold ? rpm.formatted(.rpm) : String(localized: "Parado"))
-        ]
+                value: rpm >= Fan.spinningThreshold ? rpm.formatted(.rpm) : String(localized: "Parado")))
         if let peak = samples.peakFanSpeed, peak >= Fan.spinningThreshold {
             rows.append(.init(title: String(localized: "Pico no período"), value: peak.formatted(.rpm)))
         }

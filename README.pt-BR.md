@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icone.png" width="128" alt="Ícone do TermoBar">
+  <img src="docs/imagens/icone.png" width="128" alt="Ícone do TermoBar">
 </p>
 
 <h1 align="center">TermoBar</h1>
@@ -25,13 +25,13 @@ TermoBar é um app nativo de barra de menus para Macs com Apple Silicon. Ele mos
 Diferente do "Impacto de Energia" do Monitor de Atividade, que é uma nota relativa, o TermoBar mostra **watts de verdade**, lidos dos contadores de energia do kernel, com CPU e GPU separadas e o histórico de até 90 dias.
 
 <p align="center">
-  <img src="docs/barra.png" width="200" alt="Temperatura na barra de menus">
+  <img src="docs/imagens/barra.png" width="200" alt="Temperatura na barra de menus">
 </p>
 
 <p align="center">
-  <img src="docs/popover-claro.png" width="360" alt="Popover no tema claro">
+  <img src="docs/imagens/popover-claro.png" width="360" alt="Popover no tema claro">
   &nbsp;&nbsp;
-  <img src="docs/popover-escuro.png" width="360" alt="Popover no tema escuro">
+  <img src="docs/imagens/popover-escuro.png" width="360" alt="Popover no tema escuro">
 </p>
 
 > [!NOTE]
@@ -133,14 +133,14 @@ Medições feitas num MacBook com Apple M5 e macOS 27:
 ## Ajustes
 
 <p align="center">
-  <img src="docs/ajustes-sensores.png" width="420" alt="Ajustes: sensores ao vivo">
+  <img src="docs/imagens/ajustes-sensores.png" width="420" alt="Ajustes: sensores ao vivo">
   &nbsp;
-  <img src="docs/ajustes-precisao.png" width="420" alt="Ajustes: como medimos">
+  <img src="docs/imagens/ajustes-precisao.png" width="420" alt="Ajustes: como medimos">
 </p>
 <p align="center">
-  <img src="docs/ajustes-alertas.png" width="420" alt="Ajustes: alertas">
+  <img src="docs/imagens/ajustes-alertas.png" width="420" alt="Ajustes: alertas">
   &nbsp;
-  <img src="docs/ajustes-barra.png" width="420" alt="Ajustes: barra de menus">
+  <img src="docs/imagens/ajustes-barra.png" width="420" alt="Ajustes: barra de menus">
 </p>
 
 | Aba | Opções |
@@ -236,6 +236,8 @@ open build/Build/Products/Release/TermoBar.app
 A lógica pura (agregação, ranking, alertas, rateio da GPU, filtro dos sensores, decodificação do SMC, histórico SQLite, CSV, preferências e todos os textos das telas) fica em tipos sem AppKit nem SwiftUI e é coberta por mais de 200 testes unitários (Swift Testing). O CI roda o `swift-format` e os testes em cada pull request.
 
 Veja [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) para distribuição, idiomas, arquitetura e ferramentas de diagnóstico.
+
+Arquitetura, integrações e bibliotecas: [docs/arquitetura.md](docs/arquitetura.md), [docs/integracoes.md](docs/integracoes.md) e [docs/bibliotecas.md](docs/bibliotecas.md).
 
 ## Licença
 
