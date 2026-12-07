@@ -338,7 +338,7 @@ final class Monitor {
     }
 
     #if DEBUG
-        /// TERMOBAR_LOG=1 imprime cada registro no terminal.
+        /// TERMOBAR_LOG=1 manda cada registro para o log unificado (categoria `sampling`).
         private func logIfRequested(_ sample: Sample) {
             guard ProcessInfo.processInfo.environment["TERMOBAR_LOG"] != nil else { return }
             let top = (sample.appPower ?? [:]).sorted { $0.value.total > $1.value.total }.prefix(4)
@@ -346,7 +346,7 @@ final class Monitor {
             let head = String(
                 format: "%.1f°C max %.1f gpu %.2fW p%ld | ", sample.averageTemperature, sample.maxTemperature,
                 sample.gpuPower ?? -1, sample.pressure ?? -1)
-            print(head + top.joined(separator: " | "))
+            Log.sampling.debug("\(head + top.joined(separator: " | "), privacy: .public)")
         }
     #endif
 }

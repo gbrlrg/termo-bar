@@ -144,9 +144,10 @@ O código é dividido em camadas; as de cima dependem das de baixo, nunca o cont
 | `TERMOBAR_SETTINGS_TAB=<aba>` | Captura uma aba dos Ajustes (`geral`, `barra`, `alertas`, `sensores`, `dados`, `precisao`, `sobre`) |
 | `TERMOBAR_PIN=<bundle id>` | Abre com o app fixado na lista, mostrando os processos dele |
 | `TERMOBAR_APPEARANCE=light\|dark` | Força o tema |
-| `TERMOBAR_LOG=1` | Imprime cada registro: temperatura, GPU total, pressão térmica e os apps que mais consomem |
+| `TERMOBAR_LOG=1` | Manda cada registro para o log unificado (categoria `sampling`): temperatura, GPU total, pressão térmica e os apps que mais consomem |
 | `TERMOBAR_EXPORT=<arquivo.csv>` | Exporta as leituras das últimas 24 h antes de sair |
 
 ```sh
-TERMOBAR_LOG=1 build/Build/Products/Debug/TermoBar.app/Contents/MacOS/TermoBar
+TERMOBAR_LOG=1 build/Build/Products/Debug/TermoBar.app/Contents/MacOS/TermoBar &
+log stream --level debug --predicate 'subsystem == "br.com.gbrlrg.termobar" AND category == "sampling"'
 ```
